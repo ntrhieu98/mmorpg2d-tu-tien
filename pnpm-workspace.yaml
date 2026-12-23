@@ -1,0 +1,8 @@
+# Both only use an install script as a fallback for a missing prebuilt binary.
+allowBuilds:
+  esbuild: false
+  msgpackr-extract: false
+# pnpm refuses versions younger than 7 days. This one fixes two remote DoS bugs
+# (GHSA-8862-65x6-997w, GHSA-25qv-j4h4-x525). Remove the entry once it is older.
+minimumReleaseAgeExclude:
+  - ws@8.23.4
