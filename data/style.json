@@ -1,0 +1,14 @@
+{
+  "beasts": {
+    "prefix": "16-bit pixel art RPG sprite of a mythical beast,",
+    "suffix": "animal anatomy, single creature, entire body in frame, wide margin, three-quarter view, plain flat gray background, crisp dark outline, rich shading, vivid colors",
+    "negative": "humanoid, anthropomorphic, standing upright, clothes, jewelry, belt, weapon, hands, human, rider, ordinary zoo animal, white outline, sticker, close-up, portrait, cropped, out of frame, text, watermark, signature, logo, border, multiple animals, scenery, landscape, ground, shadow, extra limbs, extra heads, blurry, photo, 3d render",
+    "max_size": 150
+  },
+  "characters": {
+    "prefix": "16-bit pixel art RPG character sprite, ancient Chinese fantasy,",
+    "suffix": "one person, full body from head to boots, standing relaxed, front view, arms at the sides, wide margin, slightly large head, plain flat gray background, crisp dark outline, rich shading, warm light",
+    "negative": "multiple people, sprite sheet, turnaround, modern clothes, white outline, sticker, close-up, portrait, cropped, out of frame, text, watermark, signature, logo, border, scenery, ground, shadow, extra limbs, extra fingers, deformed hands, animal ears, blurry, photo, 3d render",
+    "max_size": 150
+  }
+}
