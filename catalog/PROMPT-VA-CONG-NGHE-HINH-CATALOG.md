@@ -2,7 +2,7 @@
 
 Dành cho người hoặc agent cập nhật catalog. File `catalog/van-hon-van-dao-catalog-tong.html` do script sinh ra, đừng sửa tay; cách sửa và dựng lại xem [README.md](../README.md). Thuật ngữ xem [GLOSSARY.md](../GLOSSARY.md).
 
-> **Chưa được phát hành công khai.** Nguồn gốc và mức độ giống tác phẩm có sẵn của các sprite chưa được xác minh. Xem [Bản quyền hình](#bản-quyền-hình).
+> **Đang công khai để thử nghiệm.** Nguồn gốc và mức độ giống tác phẩm có sẵn của các sprite cũ chưa được xác minh. Xem [Bản quyền hình](#bản-quyền-hình).
 
 ## Nguồn chuẩn
 
@@ -56,12 +56,12 @@ Cập nhật catalog theo docs/story/ (sửa ở data/ và assets/, xem README.m
 
 ## Bản quyền hình
 
-Phải rà xong mục này thì mới được phát hành công khai.
+Hình đã công khai từ 26/12/2026 (bản `v0.1.0-assets` và repo này) khi mục này chưa rà xong. Phải rà xong trước khi phát hành game chính thức.
 
 | Nhóm | Tình trạng |
 |---|---|
 | `donghua-daupha-*`, `donghua-tiennghich-*` (32 ảnh) | Đã gỡ khỏi catalog ngày 25/12/2026, không dùng lại. Repo code cũng đã ngừng dùng |
-| `anim-lamnghich-*`, `cast-lamnghich-*` (Tần Mặc) | Chưa xác minh nguồn gốc |
+| 12 Đạo Ảnh và người chơi (`anim-*`, `cast-*`, `char-*`, `charf-*`) | Đã thay bằng hình vẽ mới bằng Muse ngày 26/12/2026 |
 | `npc-lymouyen`, `npc-tudonam`, `npc-hongdiep` | Chưa xác minh. `FIXES.md` ghi ảnh `daoanh-*` cùng tên còn theo nguyên tác |
 | `donghua-huyen-*` | Chưa xác minh. Vài hình gợi tới nhân vật Đấu La Đại Lục, ví dụ `donghua-huyen-2`, `-3`, `-4` |
 | Các sprite còn lại | Chưa xác minh |

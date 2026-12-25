@@ -2,7 +2,7 @@
 
 Repo này giữ cốt truyện (`docs/story/`) và catalog hình để xem và duyệt. Game chạy ở repo [van-hon-ky](https://github.com/giathanh/van-hon-ky).
 
-> Catalog chưa được phát hành công khai, vì chưa xác minh nguồn gốc các sprite. Xem [Bản quyền hình](catalog/PROMPT-VA-CONG-NGHE-HINH-CATALOG.md#bản-quyền-hình).
+> Repo và hình đang công khai để thử nghiệm. Nguồn gốc các sprite cũ (`assets/reference/`) chưa được xác minh. Xem [Bản quyền hình](catalog/PROMPT-VA-CONG-NGHE-HINH-CATALOG.md#bản-quyền-hình).
 
 ## Dựng catalog
 
