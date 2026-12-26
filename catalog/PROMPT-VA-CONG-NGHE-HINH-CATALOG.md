@@ -62,8 +62,7 @@ Hình đã công khai từ 26/12/2026 (bản `v0.1.0-assets` và repo này) khi 
 |---|---|
 | `donghua-daupha-*`, `donghua-tiennghich-*` (32 ảnh) | Đã gỡ khỏi catalog ngày 25/12/2026, không dùng lại. Repo code cũng đã ngừng dùng |
 | 12 Đạo Ảnh và người chơi (`anim-*`, `cast-*`, `char-*`, `charf-*`) | Đã thay bằng hình vẽ mới bằng Muse ngày 26/12/2026 |
-| `npc-lymouyen`, `npc-tudonam`, `npc-hongdiep` | Chưa xác minh. `FIXES.md` ghi ảnh `daoanh-*` cùng tên còn theo nguyên tác |
-| `donghua-huyen-*` | Chưa xác minh. Vài hình gợi tới nhân vật Đấu La Đại Lục, ví dụ `donghua-huyen-2`, `-3`, `-4` |
+| `donghua-huyen-*` (16 ảnh), `npc-lymouyen`, `npc-tudonam`, `npc-hongdiep` | Đã thay bằng hình vẽ mới bằng Muse ngày 26/12/2026 trong catalog. Game vẫn còn dùng hình cũ |
 | Các sprite còn lại | Chưa xác minh |
 
 Đổi tên file không giải quyết được bản quyền. Cần đối chiếu từng hình, hình nào không rõ thì thay.

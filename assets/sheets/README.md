@@ -9,7 +9,7 @@ Chỉ giữ file đã kiểm. `raw/muse/` (không lưu vào git) chỉ còn nh�
 | `nhan-vat/` | 26 sheet 4×4: `anim-*` của 14 nhân vật, `cast-*` của 12 Đạo Ảnh | `design/cat-sprite.py` của game cắt được đủ 16 khung mỗi sheet. Riêng `liumy` phải bỏ khỏi `PURPLE` trong script đó, nếu không tóc bạc bị dính màu hồng |
 | `chan-dung/` | 14 bảng 3×2, nền magenta | Trên: bình thản, vui, ngạc nhiên. Dưới: buồn, giận, ngộ đạo. `design/chan-dung.py` hiện chưa tách nền magenta và chưa thêm nền trời, hào quang |
 | `trang-bi/` | 16 món, mỗi món 4 hướng | Trên trái: trước; trên phải: quay trái; dưới trái: quay phải; dưới phải: sau |
-| `npc/` | 36 NPC phụ, mỗi sheet 3×3 | Một dáng đứng, chưa gán tên với `docs/story/` |
+| `npc/` | `npc-phu-*`: 36 NPC phụ, mỗi sheet 3×3. `npc-co-ten-01`: Phó Viêm, Thạch Trấn Nhạc, Trình Dĩ, Diêu Quang, Mặc Vô Cực | Một dáng đứng. 14 NPC phụ đã dùng cho quần chúng trong `data/crowds.json`, tên ảnh là `npc-phu-<sheet>-<ô>` |
 | `icon/` | 35 icon | Nền magenta, cần cắt ô |
 | `map/` | 32 tranh vùng, mỗi sheet 4×2 | Tranh minh họa, không phải tile: không ghép thành map đi lại được |
 | `am-thanh/` | 3 nhạc nền, 7 hiệu ứng | Mới kiểm độ dài và mức âm, chưa nghe duyệt |
