@@ -19,6 +19,6 @@ Chỉ giữ file đã kiểm. `raw/muse/` (không lưu vào git) chỉ còn nh�
 - `anim` của `diepv`, `thacsen`, `liumy`, `thienco`, `donthien2`: ghép dáng khép chân vào cột 2 và 4 của hai hàng quay ngang.
 - `anim-lamnghich`: sửa hai hàng quay ngang để đổi chân.
 - Hàng trước và sau của `lamnghich`, `diepv`, `chudat2`, `thacsen`, `thienco`, `donthien2`, hàng trước của `tuyetvu`, `charf`: thay bằng bản Muse vẽ lại (`raw/muse/thang-*.png`), thu về cùng cỡ với hàng quay ngang. Trong đó `diepv` xóa một đầu vỏ kiếm thừa, `donthien2` đổi tay về màu xám và áo về màu đen, `charf` lật chân ở khung 4.
-- `anim-char`: bóp ngang 3% hai khung bước rộng cho vừa khung thời trang 178 px của game.
+- `anim-char`: bóp ngang 3% hai khung bước rộng cho vừa khung thời trang 178 px của game; lật ngang khung 3 và 4 của hàng đi sang trái vì hai khung này quay sang phải.
 - `cast-thacsen`: dời một khung đánh sang trái 8 px vì chạm khung bên cạnh.
 - `chan-dung/`: thay ô ngộ đạo bằng bản không hào quang.
