@@ -1,6 +1,6 @@
 # Sheet gốc Muse đã đạt (26/12/2026)
 
-Chỉ sheet trong `nhan-vat/` đã có trong bản phát hành `v0.1.0-assets`.
+Bản phát hành `v0.1.1-assets` có mọi sheet trong `nhan-vat/` và 8 NPC cắt từ `npc/`. Trong bản đó, `anim-tuyetvu` thu còn 90% vì script cắt của game chỉ nhận người cao tối đa 400 px.
 
 Chỉ giữ file đã kiểm. `raw/muse/` (không lưu vào git) chỉ còn những bản gốc khác với bản ở đây, và hai bảng tách lớp `lop-*`.
 
@@ -17,7 +17,8 @@ Chỉ giữ file đã kiểm. `raw/muse/` (không lưu vào git) chỉ còn nh�
 Đã sửa bằng code so với bản Muse:
 
 - `anim` của `diepv`, `thacsen`, `liumy`, `thienco`, `donthien2`: ghép dáng khép chân vào cột 2 và 4 của hai hàng quay ngang.
-- `anim` của `lamnghich`, `diepv`, `thacsen`, `thienco`, `donthien2`, `chudat2`, `charf`, `tuyetvu`: lật ủng để đổi chân ở hàng trước, hàng sau (`charf` và `tuyetvu` chỉ hàng trước). `lamnghich` còn sửa cả hai hàng quay ngang.
+- `anim-lamnghich`: sửa hai hàng quay ngang để đổi chân.
+- Hàng trước và sau của `lamnghich`, `diepv`, `chudat2`, `thacsen`, `thienco`, `donthien2`, hàng trước của `tuyetvu`, `charf`: thay bằng bản Muse vẽ lại (`raw/muse/thang-*.png`), thu về cùng cỡ với hàng quay ngang. Trong đó `diepv` xóa một đầu vỏ kiếm thừa, `donthien2` đổi tay về màu xám và áo về màu đen, `charf` lật chân ở khung 4.
 - `anim-char`: bóp ngang 3% hai khung bước rộng cho vừa khung thời trang 178 px của game.
 - `cast-thacsen`: dời một khung đánh sang trái 8 px vì chạm khung bên cạnh.
 - `chan-dung/`: thay ô ngộ đạo bằng bản không hào quang.

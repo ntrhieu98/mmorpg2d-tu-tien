@@ -571,7 +571,7 @@ Tên file: `lop-<mã>.png` (A), `anim-<mã>.png` (B), `buoc-<mã>.png` (B2), `ca
 |---|---|
 | Muse gửi khung đã cắt | `Do not draw anything new. Send the ORIGINAL full sheet exactly as generated: not sliced, not cropped, not resized, magenta background kept, one PNG.` |
 | Chân không khép ở hàng quay ngang | Dùng prompt B2 |
-| Chân không đổi ở hàng trước, hàng sau | Không cần vẽ lại, sửa được bằng code (lật phần ủng) |
+| Chân không đổi, hoặc lộ đế giày to, ở hàng trước và hàng sau | Vẽ lại hai hàng đó bằng prompt trong [issue #3](https://github.com/ntrhieu98/van-hon-van-dao-story-catalog/issues/3) |
 | Hình chạm nhau, lấn ô | `Keep the characters identical but scale every figure down slightly and leave a wide magenta gap between all figures. No weapon or cloth crosses into another cell.` |
 | Có hào quang, ánh sáng | `Keep everything else identical. Remove all halo, glow, golden light, rim light and sparkles. Normal colors and lighting, crisp outline, flat #FF00FF background.` |
 | Lẫn trái, phải | `Keep everything else identical. Row 2 must face the LEFT edge of the image and row 3 must face the RIGHT edge.` |
