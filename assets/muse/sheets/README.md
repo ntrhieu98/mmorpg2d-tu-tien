@@ -1,5 +1,7 @@
 # Sheet gốc Muse đã đạt (26/12/2026)
 
+> [Bộ ImageGen](../../imagegen/sheets/characters/README.md) lưu riêng. Mẫu Tần Mặc V3 được ưu tiên cho lần tích hợp tiếp theo.
+
 Bản phát hành `v0.1.2-assets` có mọi sheet trong `nhan-vat/` và 8 NPC cắt từ `npc/`. Trong bản đó, `anim-tuyetvu` thu còn 90% vì script cắt của game chỉ nhận người cao tối đa 400 px.
 
 Chỉ giữ file đã kiểm. `raw/muse/` (không lưu vào git) chỉ còn những bản gốc khác với bản ở đây, và hai bảng tách lớp `lop-*`.

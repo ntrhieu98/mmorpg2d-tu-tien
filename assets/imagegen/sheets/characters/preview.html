@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vạn Hồn Vấn Đạo · Duyệt nhân vật</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10191d;color:#ede5cf;font:16px system-ui}main{max-width:1150px;margin:auto;padding:3vw}header,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+header{justify-content:space-between}h1,h2{font:normal 32px Georgia,serif;margin:12px 0}h2{font-size:24px}small{color:#95b8b3;letter-spacing:2px}
+button,select{font:inherit;background:#1d3035;border:1px solid #3e5356;color:inherit;padding:9px;border-radius:6px;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#dbc391;color:#172023}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px;margin:20px 0}
+article{background:#19282e;border-radius:10px;overflow:hidden}figure{height:185px;display:flex;align-items:end;justify-content:center;margin:0;background:radial-gradient(ellipse at bottom,#425751,#19282e);padding:10px}figure img{max-width:100%;max-height:100%;object-fit:contain;object-position:bottom}body.light figure{background:#efe3cd}footer{padding:12px;text-align:center;font-size:15px}
+#faces{grid-template-columns:repeat(3,1fr)}#faces img{display:block;width:100%;max-height:210px;object-fit:contain}p{color:#a8b7b7}body.light #faces img{background:#efe3cd}
+</style>
+<main>
+<small>VẠN HỒN VẤN ĐẠO　 /　 IMAGEGEN</small>
+<header><h1>Duyệt nhân vật</h1><select id="actor" aria-label="Nhân vật"></select></header>
+<p id="info"></p>
+<nav id="actions"></nav>
+<nav style="margin-top:12px"><button id="play">Tạm dừng</button><button id="next">Khung tiếp</button><button id="light">Đổi nền</button><span id="count"></span></nav>
+<section id="grid"></section>
+<h2>Sáu biểu cảm</h2><section id="faces"></section>
+</main>
+<script>
+const roster=/*ROSTER*/{}
+const get=id=>document.getElementById(id)
+const actor=get('actor')
+const moves={down:['Xuống',130],left:['Trái',130],right:['Phải',130],up:['Lên',130],attack:['Đánh',90],cast:['Thi triển',95],meditate:['Tọa thiền',260],life:['Đời sống',190]}
+const moods={lanh:'Bình thản',vui:'Vui',ngacnhien:'Ngạc nhiên',buon:'Buồn',gian:'Giận',ngodao:'Ngộ đạo'}
+let move='down',frame=0,timer,running=!matchMedia('(prefers-reduced-motion: reduce)').matches
+actor.add(new Option('Tất cả nhân vật','all'))
+for(const [id,a] of Object.entries(roster)) actor.add(new Option(a.name,id))
+function advance(){
+  for(const img of document.querySelectorAll('#grid img'))img.src=img.dataset.src+frame+'.png'
+  get('count').textContent=(frame+1)+' / 4'
+}
+function schedule(){
+  clearInterval(timer)
+  get('play').textContent=running?'Tạm dừng':'Phát'
+  if(running)timer=setInterval(()=>{frame=(frame+1)%4;advance()},moves[move][1])
+}
+function draw(){
+  const id=actor.value, all=id==='all'
+  const walk=Object.keys(moves).slice(0,4)
+  if(roster[id]?.player&&!walk.includes(move))move='down'
+  get('info').textContent=all?'Chọn một nhân vật để xem chân dung. Hai mẫu người chơi chỉ có động tác đi.':id==='lamnghich'?'Đã chốt mẫu V3 · Chân dung chờ duyệt':'Bản thử chờ duyệt'
+  get('actions').replaceChildren()
+  for(const [key,[label]] of Object.entries(moves)){
+    if(roster[id]?.player&&!walk.includes(key))continue
+    const b=document.createElement('button')
+    b.textContent=label
+    b.setAttribute('aria-pressed',key===move)
+    b.onclick=()=>{move=key;draw()}
+    get('actions').append(b)
+  }
+  get('grid').innerHTML=Object.entries(roster).filter(([key,a])=> (all||id===key)&&(!a.player||walk.includes(move))).map(([key,a])=>{
+    const prefix=walk.includes(move)?'anim-'+(a.walk||key):'cast-'+key
+    return '<article><figure><img alt="'+a.name+'" data-src="frames/'+prefix+'-'+move+'-"></figure><footer>'+a.name+'</footer></article>'
+  }).join('')
+  get('faces').previousElementSibling.hidden=all
+  get('faces').innerHTML=all?'':Object.entries(moods).map(([key,label])=>'<article><img alt="'+label+'" src="portraits/'+roster[id].slug+'-'+key+'.webp"><footer>'+label+'</footer></article>').join('')
+  frame=0;advance();schedule()
+}
+actor.onchange=draw
+get('play').onclick=()=>{running=!running;schedule()}
+get('next').onclick=()=>{running=false;schedule();frame=(frame+1)%4;advance()}
+get('light').onclick=()=>document.body.classList.toggle('light')
+draw()
+</script></html>

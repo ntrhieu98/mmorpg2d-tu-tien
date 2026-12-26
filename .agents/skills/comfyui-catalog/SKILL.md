@@ -13,7 +13,7 @@ The catalog HTML is generated. Data and images are the source, so every change f
 
 ## 1. Decide whether to draw at all
 
-Look for an existing sprite first (`assets/<folder>/`, then the older art in `assets/reference/<folder>/`). Open the image; file names do not tell you the species or gender. Reusing one needs only a data edit and step 5, not ComfyUI.
+Look for an existing sprite first (`assets/imagegen/<folder>/ or assets/muse/<folder>/`, then the older art in `assets/muse/reference/<folder>/`). Open the image; file names do not tell you the species or gender. Reusing one needs only a data edit and step 5, not ComfyUI.
 
 Draw only when nothing fits. A sprite may differ from the docs in hair, clothes or age, but not in gender, species, or human versus beast.
 
@@ -36,7 +36,7 @@ Add one line to `data/prompts.json`:
 {"name": "beast-suong-ung-idle-0", "for": "Sương Ưng", "folder": "beasts", "prompt": "frost hawk, bird of prey with ...", "seed": 20261227, "model": "sd_xl_base_1.0.safetensors", "status": "draft", "created": null}
 ```
 
-- `name` is `<type>-<id>-<pose>-<frame>`, ASCII, unique across all of `assets/`. `folder` is one of the folders in `assets/`.
+- `name` is `<type>-<id>-<pose>-<frame>`, ASCII, unique across all of `assets/`. `folder` is a category under `assets/muse/comfy/`.
 - Write the prompt in English and describe only the subject: species, body, colours, element, pose. Take the facts from `docs/story/`. The shared look is in `data/style.json`, one style per `assets/` folder. It applies to every sprite in that folder, so do not change it to fix a single image. A folder without a style needs one first.
 - Name the plain animal and its posture first ("rhinoceros on four legs", "eagle in flight"), then one or two fantasy features. Words such as "RPG monster", "armor" or "warrior" make SDXL draw an upright creature in clothes holding a weapon.
 - Do not name real works, characters, studios or artists. The catalog is blocked from release until image rights are cleared, and such prompts make that worse.

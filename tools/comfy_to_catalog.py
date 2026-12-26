@@ -98,10 +98,14 @@ def main(names):
     entries = json.loads(PROMPTS.read_text("utf-8"))
     styles = json.loads((ROOT / "data/style.json").read_text("utf-8"))  # one style per assets folder
     workflow = lambda e: json.loads((ROOT / "comfyui" / ("workflow-img2img-api.json" if "reference" in e else "workflow-sdxl-api.json")).read_text("utf-8"))
-    path = lambda e: ROOT / "assets" / e["folder"] / f'{e["name"]}.webp'
+    path = lambda e: ROOT / "assets" / "muse" / "comfy" / e["folder"] / f'{e["name"]}.webp'
     if unknown := set(names) - {e["name"] for e in entries}:
         sys.exit(f"Not in data/prompts.json: {', '.join(sorted(unknown))}")
-    have = {p.name for p in (ROOT / "assets").rglob("*.webp")}  # old sprites live in assets/reference/
+    sources = [ROOT / "assets" / source for source in ("muse", "imagegen")]
+    have = {
+        p.name for base in sources for p in base.rglob("*.webp")
+        if not {"replaced", "sheets", "world-v3"}.intersection(p.relative_to(base).parts)
+    }
     todo = [e for e in entries if (e["name"] in names if names else path(e).name not in have)]
     if locked := [e["name"] for e in todo if e["status"] != "draft"]:
         sys.exit(f"Already approved, will not redraw: {', '.join(locked)}")

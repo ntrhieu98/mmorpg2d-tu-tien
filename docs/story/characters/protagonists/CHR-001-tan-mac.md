@@ -81,7 +81,7 @@ summary: "Thiếu niên Bắc Cương bị coi là phế hồn, thực chất ma
 Nam.
 
 ## 5. Ngoại hình
-Gầy và rắn như cành thông đen. Tóc đen tự cắt bằng dao săn nên lởm chởm. Mắt xám tro; lúc cộng minh, đồng tử trái lóe một đốm sáng trắng. Cổ tay trái có vết bỏng lạnh hình vòng, là dấu Hoàn Ấn của Bạch Uyên. Cậu mặc áo da thú vá nhiều lớp, đến khi gia nhập Thương Tông thì đổi sang áo quân xám chì. Đi đứng nhẹ như người quen rình thú.
+Gầy và rắn như cành thông đen. Tóc đen dài đến thắt lưng, buộc cao bằng trâm gỗ. Mắt xám tro; lúc cộng minh, đồng tử trái lóe một đốm sáng trắng. Cổ tay trái có vết bỏng lạnh hình vòng, là dấu Hoàn Ấn của Bạch Uyên. Cậu mặc áo da thú vá nhiều lớp, đến khi gia nhập Thương Tông thì đổi sang áo quân xám chì. Đi đứng nhẹ như người quen rình thú.
 
 ## 6. Tính cách
 - **Bề ngoài:** ít nói, lì lợm, hài hước khô khốc, quan sát trước khi hành động (thói quen thợ săn).

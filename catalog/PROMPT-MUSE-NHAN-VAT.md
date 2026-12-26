@@ -1,12 +1,12 @@
 # Prompt chuẩn cho Muse: nhân vật, trang bị, chân dung
 
-**Bản chốt 26/12/2026.** Đây là file prompt duy nhất dùng với Muse. Quy tắc trong file rút ra từ hai lượt vẽ 14 nhân vật và đã kiểm bằng script cắt hình của game.
+> Với nhân vật và chân dung, dùng [quy trình ImageGen và prompt dự phòng Muse](PROMPT-IMAGEGEN-MUSE.md). Tài liệu dưới đây ghi lại bộ Muse cũ và hướng dẫn trang bị.
 
 ## Đã có và còn thiếu
 
 | Phần | Tình trạng |
 |---|---|
-| Sheet đi 14 người, sheet hành động 12 Đạo Ảnh, chân dung 14 người, 16 trang bị | Đã duyệt, nằm ở [assets/sheets](../assets/sheets/README.md). **Không vẽ lại** |
+| Sheet đi 14 người, sheet hành động 12 Đạo Ảnh, chân dung 14 người, 16 trang bị | Đã duyệt, nằm ở [assets/muse/sheets](../assets/muse/sheets/README.md). **Không vẽ lại** |
 | Bảng tách lớp (A) | Mới có Tần Mặc và Lạc Thanh Y, ở `raw/muse/lop-*.png` |
 | Lớp theo từng khung đi (D) | Chưa thử |
 
@@ -19,9 +19,9 @@ Dùng file này khi vẽ **người mới, trang phục mới, trang bị mới*
 | Ảnh cần vẽ | Prompt | Tỉ lệ | Ảnh 1 | Ảnh 2 | Ảnh 3 |
 |---|---|---|---|---|---|
 | 1. Bảng tách lớp | A | 4:3 | `muse-style-reference.png` | `muse-layer-reference.png` | |
-| 2. Sheet đi | B | 1:1 | bảng tách lớp vừa chọn | `muse-style-reference.png` | `assets/sheets/nhan-vat/anim-char.png` |
+| 2. Sheet đi | B | 1:1 | bảng tách lớp vừa chọn | `muse-style-reference.png` | `assets/muse/sheets/nhan-vat/anim-char.png` |
 | 3. Dáng khép chân, chỉ khi cần | B2 | 1:1 | sheet đi vừa chọn | | |
-| 4. Sheet hành động | C | 1:1 | bảng tách lớp vừa chọn | `muse-style-reference.png` | `assets/sheets/nhan-vat/cast-lamnghich.png` |
+| 4. Sheet hành động | C | 1:1 | bảng tách lớp vừa chọn | `muse-style-reference.png` | `assets/muse/sheets/nhan-vat/cast-lamnghich.png` |
 | 5. Chân dung | F | 1:1 | bảng tách lớp vừa chọn | `muse-portrait-reference.png` | |
 | 6. Lớp theo khung đi | D | 1:1 | sheet đi đã duyệt | | |
 | Trang bị rời | E | 1:1 | `muse-style-reference.png` | | |

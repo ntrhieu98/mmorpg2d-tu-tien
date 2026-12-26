@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vạn Hồn Vấn Đạo · Duyệt thế giới V3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1719;color:#e9e6d8;font:15px system-ui}
+main{max-width:1440px;margin:auto;padding:2.5vw}h1,h2{font:normal 34px Georgia,serif;color:#f4dfac;margin:10px 0}
+small{letter-spacing:2px;color:#8fbdb7}header,nav{display:flex;gap:9px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}nav{padding:10px 0}
+button,select,input{padding:10px;font:inherit;background:#183033;color:inherit;border:1px solid #42615b;border-radius:7px;cursor:pointer;max-width:100%}
+button.on,button:hover{background:#e7c688;color:#1e241c}
+#grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,224px),1fr))}
+#grid.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+article{background:#152627;overflow:hidden;border-radius:8px;cursor:zoom-in;border:1px solid #294141}
+figure{margin:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(#365353,#132325);min-width:0;position:relative;flex:1}
+.light figure{background:#eee6d2}article img{display:block;width:100%;object-fit:contain;height:174px;max-width:100%}.wide article img{height:auto;aspect-ratio:16/9;object-fit:cover}
+footer{padding:12px;overflow-wrap:anywhere}span{color:#b7b99d;font-size:13px}.row{display:flex}figure em{position:absolute;top:3px;left:3px;background:#111c;color:#fff;font:12px system-ui;padding:4px}
+dialog{width:min(100%,1050px);background:#132428;color:#fff;border:1px solid #45635d;border-radius:10px;padding:12px}dialog::backdrop{background:#000c}
+dialog img{max-width:100%;height:min(58vh,530px);object-fit:contain;image-rendering:pixelated}
+#tiles{height:310px;background-size:128px 128px}
+#stage{position:relative;overflow:hidden;border-radius:12px;background-size:256px 256px;height:min(60vh,535px);isolation:isolate}
+#stage img{position:absolute;transform:translate(-50%,-100%);object-fit:contain}
+#stage.scenic{background-size:cover;background-position:50% 68%}
+#stage img{filter:drop-shadow(0 4px 4px #10151455)}
+#stage.scenic .object{display:none}
+#stage.night{filter:brightness(.6) hue-rotate(20deg)}
+#stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse,transparent 45%,#07171b77)}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:570px){h1{font-size:27px}#grid:not(.wide){grid-template-columns:1fr 1fr}article img{height:125px}.row{flex-wrap:wrap}figure{min-width:75px}dialog .row{display:block}dialog img{height:30vh}}
+</style>
+<main>
+<small>VẠN HỒN VẤN ĐẠO　 /　 IMAGEGEN V3</small>
+<header><h1>Thế giới và vật phẩm</h1><span id="count"></span></header>
+<nav id="groups"></nav>
+<nav><input id="find" placeholder="Tìm mã ảnh hoặc địa điểm" aria-label="Tìm kiếm"><button id="compare">So với bản cũ</button><button id="light">Đổi nền</button></nav>
+<div id="scene" hidden>
+<nav><select id="place" aria-label="Địa điểm"></select><button id="mode">Ghép nền và vật thể</button><button id="night">Ngày / đêm</button><select id="weather" aria-label="Thời tiết"><option>Trời quang</option><option>Tuyết</option><option>Mưa</option></select></nav>
+<div id="stage" class="scenic"></div><p>Phối cảnh thử bằng hình rời. Bố cục và thời tiết chỉ dùng để duyệt hình. Chưa có va chạm, đường đi hay đồng bộ máy chủ.</p>
+</div>
+<section id="grid"></section>
+<dialog id="detail"><header><b id="title"></b><button id="close">Đóng</button></header><div id="detailBody"></div></dialog>
+</main>
+<script>
+const {report,locations}=/*DATA*/{}
+const $=id=>document.getElementById(id)
+const groups={loc:'32 địa điểm',scene:'Thử ghép map',maps:'Nền và vật thể',items:'Vật phẩm',beasts:'Quái và thú',characters:'Nhân vật',portraits:'Chân dung',ui:'Giao diện',fx:'Hiệu ứng'}
+let group='loc',compare=false
+const names=new Map(locations.map(a=>[a.id,a.name]))
+const url=v=>v.d+'/'+v.id+'.webp'
+const label=v=>names.has(v.id)?v.id.slice(0,6).toUpperCase()+' · '+names.get(v.id):v.id
+function pictures(v){
+ const old=!names.has(v.id)||v.legacy
+ return '<div class="row">'+(compare&&old?'<figure><em>Cũ</em><img loading="lazy" alt="Ảnh tham chiếu" src="../../../muse/reference/'+url(v)+'"></figure>':'')+'<figure><img loading="lazy" alt="'+label(v)+'" src="'+url(v)+'">'+(compare?'<em>V3</em>':'')+'</figure></div>'
+}
+function render(){
+ const term=$('find').value.toLowerCase()
+ $('scene').hidden=group!=='scene'
+ const visible=report.filter(v=>(names.has(v.id)?'loc':v.d)===group&&[v.id,label(v),v.name].join(' ').toLowerCase().includes(term))
+ $('count').textContent=group==='scene'?'Bản thử bố cục':visible.length+' / '+report.length+' ảnh'
+ $('grid').className=group==='loc'?'wide':''
+ $('grid').replaceChildren()
+ for(const v of visible){
+ const a=document.createElement('article')
+ a.innerHTML=pictures(v)+'<footer>'+label(v)+'<br><span>'+v.name+' · ô '+(v.index+1)+(v.flags.length?' · kiểm tra mép':'')+'</span></footer>'
+ a.onclick=()=>{
+ $('title').textContent=label(v)
+ $('detailBody').innerHTML=pictures(v)+(v.id.startsWith('tile')?'<p>Kiểm tra đường ghép</p><div id="tiles" style="background-image:url('+url(v)+')"></div>':'')
+ $('detail').showModal()
+ }
+ $('grid').append(a)
+ }
+}
+for(const [key,title] of Object.entries(groups)){
+ const b=document.createElement('button');b.textContent=title;b.className=key===group?'on':''
+ b.onclick=()=>{group=key;for(const x of $('groups').children)x.className=x===b?'on':'';$('find').value='';render();if(key==='scene')stage()}
+ $('groups').append(b)
+}
+$('light').onclick=()=>document.body.classList.toggle('light')
+$('compare').onclick=()=>{compare=!compare;$('compare').classList.toggle('on',compare);render()}
+$('close').onclick=()=>$('detail').close()
+$('find').oninput=render
+locations.forEach((l,i)=>$('place').add(new Option(l.name,i)))
+function stage(){
+ const i=+$('place').value, s=$('stage'),l=locations[i]
+ const scenic=s.classList.contains('scenic')
+ s.style.backgroundImage='url(maps/'+(scenic?l.id:l.tile)+'.webp)'
+ s.replaceChildren()
+ function add(src,x,y,size){
+ const a=new Image();a.className=src.startsWith('maps/')?'object':'hero';a.src=src;a.alt='';a.style.cssText='left:'+x+'%;top:'+y+'%;width:'+size+'%;max-height:50%';s.append(a)
+ }
+ const art=id=>'maps/'+id+'.webp'
+ add(art(l.tree),10,45,20);add(art(l.building),32,51,25);add(art('portal'),82,47,16)
+ add(art(l.prop),65,64,13)
+ add('../../sheets/characters/frames/anim-lamnghich-down-1.png',48,scenic?94:74,scenic?8:10)
+ add(art(l.tree),87,97,23);add(art('rock'),22,92,11)
+ const canvas=document.createElement('canvas');canvas.width=1100;canvas.height=420;s.append(canvas)
+}
+$('place').onchange=stage
+$('mode').onclick=()=>{
+ const scenic=$('stage').classList.toggle('scenic')
+ $('mode').textContent=scenic?'Ghép nền và vật thể':'Xem toàn cảnh'
+ stage()
+}
+$('night').onclick=()=>$('stage').classList.toggle('night')
+setInterval(()=>{
+ if(group!=='scene')return
+ const c=$('stage').querySelector('canvas').getContext('2d'),w=$('weather').selectedIndex,t=performance.now()/1000
+ c.clearRect(0,0,1100,420);if(!w)return
+ c.fillStyle='#dcf5ffbf'
+ for(let i=1;i<=175;i++)c.fillRect((i*117+Math.sin(t+i)*9)%1100,(i*139+t*(w===1?32:344))%420,2,w===1?3:13)
+},60)
+render()
+</script></html>

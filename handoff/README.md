@@ -1,10 +1,21 @@
 # Bàn giao theo ngày
 
-**[Mở bản mới nhất · 26/12/2026 · Codex vẽ lại dáng đi Tần Mặc · 23 giờ 57](2026-12-26/handoff-review-do-hoa-codex.md)**
+**[Mở bản mới nhất · 27/12/2026 · Tần Mặc V3 đã phát hành · 00 giờ 32](2026-12-27/handoff-tan-mac.md)**
 
 | Ngày | Bàn giao | Kế hoạch issue | Kiểm tra |
 |---|---|---|---|
+| 2026-12-27 | [Tần Mặc V3 đã phát hành](2026-12-27/handoff-tan-mac.md) | [Catalog #14](https://github.com/ntrhieu98/van-hon-van-dao-story-catalog/issues/14) | [Ảnh so sánh](../assets/imagegen/sheets/characters/ban-thu/tan-mac-di-2/doi-chieu.png) |
 | 2026-12-26 | [Vẽ lại dáng đi Tần Mặc](2026-12-26/handoff-review-do-hoa-codex.md) | [Nhân vật A–E](2026-12-26/ke-hoach-issue-v3.md) · [Thế giới F–M](2026-12-26/ke-hoach-issue-the-gioi-v3.md) | [Kết quả V3](2026-12-26/kiem-tra-v3.txt) |
+
+## Lịch sử ngày 27/12/2026
+
+- [Codex giao Claude kiểm tra bản thử 1](2026-12-27/lich-su/01-codex-ban-thu-1.md)
+
+- [Claude giao Codex sửa bốn điểm lúc 00 giờ 13](2026-12-27/lich-su/02-claude-giao-sua-0013.md)
+- [Codex giao Claude kiểm tra bản thử 2](2026-12-27/lich-su/03-codex-ban-thu-2.md)
+
+- [Claude giao thay bộ đã duyệt lúc 00 giờ 22](2026-12-27/lich-su/04-claude-duyet-ban-2-0022.md)
+- [Codex giao Claude kiểm tra bộ đã thay lúc 00 giờ 26](2026-12-27/lich-su/05-codex-da-thay-0026.md)
 
 ## Lịch sử ngày 26/12/2026
 
