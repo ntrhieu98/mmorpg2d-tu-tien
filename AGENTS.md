@@ -19,7 +19,7 @@ Single-context layout (`GLOSSARY.md` + `docs/adr/` at the repo root). See `docs/
 | **Codex** | Tạo ảnh bằng ImageGen: vẽ sheet, vẽ lại hình lỗi, tách nền và cắt sprite. | Tạo issue. Có đề xuất thì ghi vào bản bàn giao. |
 | **Claude** | Tổng hợp, kiểm tra hình và catalog, lên ý tưởng, viết prompt và yêu cầu vẽ, tạo issue. | Tạo hoặc vẽ lại ảnh, kể cả gọi Codex hay ComfyUI để vẽ. Cần hình thì giao Codex. |
 
-- Chỉ chủ dự án duyệt hình. Chưa duyệt thì không ghi đè bộ đang dùng và không phát hành.
+- Chỉ chủ dự án duyệt hình. Chưa duyệt thì không ghi đè bộ đang dùng, không phát hành và không commit vào repo này, kể cả bằng `git add -f`. Xem mục "Hình chưa duyệt" trong `README.md`.
 - Người dùng giao trực tiếp việc khác với bảng trên thì làm theo người dùng.
 
 ### Tự động bàn giao

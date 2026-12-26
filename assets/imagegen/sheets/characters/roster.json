@@ -1,0 +1,16 @@
+{
+  "lamnghich": {"name":"Tần Mặc V3","id":"CHR-001"},
+  "diepv": {"name":"Lạc Thanh Y","id":"CHR-002"},
+  "namcung": {"name":"Hạ Hầu Liệt","id":"CHR-003"},
+  "uyennhi": {"name":"Tiêu Chiêu Nguyệt","id":"CHR-004"},
+  "thanhthuy": {"name":"Tô Vấn","id":"CHR-101","walk":"thanhthuy2"},
+  "tuyetvu": {"name":"Cầm Vân Khanh","id":"CHR-104"},
+  "langhau": {"name":"Mạnh Kình","id":"CHR-107"},
+  "chudat": {"name":"Lạc Kinh Hồng","id":"CHR-203","walk":"chudat2"},
+  "thacsen": {"name":"Hạ Hầu Trấn","id":"CHR-302"},
+  "liumy": {"name":"Tịch Dao","id":"CHR-309"},
+  "thienco": {"name":"Vân Hạc","id":"CHR-404"},
+  "donthien": {"name":"Ách","id":"CHR-406","walk":"donthien2"},
+  "char": {"name":"Người chơi nam","player":true},
+  "charf": {"name":"Người chơi nữ","player":true}
+}

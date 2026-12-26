@@ -3,6 +3,22 @@ tmp/
 # Generated: node tools/build-catalog.mjs
 catalog/van-hon-van-dao-catalog-tong.html
 # Local only
-assets/reference/replaced/
+assets/muse/reference/replaced/
 research/bat-hoang-luc-stack.md
 research/tu-tien-hh3d-stack.md
+research/ta-lam-tong-su-stack.md
+catalog/duyet-imagegen.html
+
+# Art the owner has not approved: this repo is public and history is permanent.
+# Backups are releases of the private repo van-hon-van-dao-art-drafts.
+# After approval, add an exception for the approved files here.
+catalog/2026-12-26/
+assets/imagegen/world-v3/raw/
+assets/imagegen/world-v3/review/
+assets/imagegen/sheets/characters/ban-thu/
+handoff/2026-12-27/diem-can-sua.png
+assets/imagegen/sheets/characters/chan-dung/
+assets/imagegen/sheets/characters/review/
+assets/imagegen/sheets/characters/nhan-vat/*
+!assets/imagegen/sheets/characters/nhan-vat/anim-lamnghich.png
+!assets/imagegen/sheets/characters/nhan-vat/cast-lamnghich.png

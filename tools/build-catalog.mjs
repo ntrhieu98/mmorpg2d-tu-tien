@@ -1,17 +1,18 @@
 #!/usr/bin/env node
 // Builds the offline catalog HTML from data/, assets/ and docs/story/. No dependencies.
-// Usage: node tools/build-catalog.mjs [--check]   (--check validates and fails if the HTML is stale, writes nothing)
+// Usage: node tools/build-catalog.mjs [--imagegen] [--check]   (--check validates and fails if the HTML is stale, writes nothing)
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { parseFrontmatter, parseFlow } from '../docs/story/tools/lib/frontmatter.mjs';
 
-const args = process.argv.slice(2);
-if (args.some((a) => a !== '--check')) { console.error('Usage: node tools/build-catalog.mjs [--check]'); process.exit(2); }
+const review = process.argv.includes('--imagegen');
+const args = process.argv.slice(2).filter(a => a !== '--imagegen');
+if (args.some((a) => a !== '--check')) { console.error('Usage: node tools/build-catalog.mjs [--imagegen] [--check]'); process.exit(2); }
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const STORY = path.join(ROOT, 'docs/story');
-const OUT = path.join(ROOT, 'catalog/van-hon-van-dao-catalog-tong.html');
+const OUT = path.join(ROOT, review ? 'catalog/duyet-imagegen.html' : 'catalog/van-hon-van-dao-catalog-tong.html');
 const read = (...p) => fs.readFileSync(path.join(...p), 'utf8').replace(/\r\n/g, '\n');
 const list = (dir, re) => fs.readdirSync(path.join(STORY, dir), { recursive: true }).map(String)
   .filter((f) => re.test(path.basename(f))).sort((a, b) => (path.basename(a) < path.basename(b) ? -1 : 1)).map((f) => path.join(STORY, dir, f));
@@ -109,6 +110,8 @@ function castChapter(ch) {
 const souls = read(STORY, 'systems/martial-souls.md');
 const weapons = read(STORY, 'systems/weapons.md');
 const GEN = {
+  'beast-status': () => review ? 'Đang chờ duyệt hình của' : 'Còn thiếu thật: sprite đúng loài cho',
+  'missing-status': () => review ? '. Còn thiếu' : ';',
   cast: () => {
     const all = Object.values(cast.sprites).filter(Boolean);
     need(new Set(all).size === all.length, 'two named characters share a sprite');
@@ -173,11 +176,39 @@ const used = new Set();
 html = html.replace(/<!-- gen:([\w-]+) -->/g, (_, k) => { used.add(k); return need(GEN[k], `unknown marker gen:${k}`) ? GEN[k]() : ''; });
 for (const k of Object.keys(GEN)) need(used.has(k), `marker gen:${k} is missing from data/sections/`);
 
-const files = new Map(); // sprite name -> path under assets/; names are unique across all folders
-for (const f of fs.readdirSync(path.join(ROOT, 'assets'), { recursive: true }).map(String).filter((x) => x.endsWith('.webp') && !x.startsWith(path.join('reference', 'replaced'))).sort()) {
-  const n = path.basename(f, '.webp');
-  need(!files.has(n), `two assets are named ${n}`); files.set(n, f);
+// Keep review exports separate. Approved ImageGen files supersede the Muse baseline by ID.
+const files = new Map();
+for (const source of ['muse', 'imagegen']) {
+  const base = path.join(ROOT, 'assets', source);
+  const seen = new Set();
+  for (const f of fs.readdirSync(base, { recursive: true }).map(String).sort()) {
+    if (!f.endsWith('.webp') || ['sheets', 'world-v3', 'replaced'].some(part => f.split(path.sep).includes(part))) continue;
+    const n = path.basename(f, '.webp');
+    need(!seen.has(n), `two ${source} assets are named ${n}`);
+    seen.add(n);
+    files.set(n, path.join(source, f));
+  }
 }
+if (review) {
+  const source = path.join('imagegen', 'world-v3');
+  const { sheets, locations } = JSON.parse(read(ROOT, 'assets', source, 'manifest.json'));
+  const ids = new Set(locations.map(l => l.id));
+  for (const sheet of sheets) for (const id of sheet.ids) {
+    if (!id) continue;
+    const file = path.join(source, 'review', sheet.d, id + '.webp');
+    if (need(fs.existsSync(path.join(ROOT, 'assets', file)), 'missing review image ' + id)) files.set(id, file);
+  }
+  html = html.replace(/(<h3>)(LOC-\d+)( · [^<]+<\/h3>)/g, (match, start, key) => {
+    const id = [...ids].find(k => k.startsWith(key.toLowerCase() + '-'));
+    return id ? match + `<img data-img="${id}" alt="${key}" loading="lazy" style="width:100%;height:auto;object-fit:contain">` : match;
+  });
+  html = html.replace('<h2 id="map">', '<h2 id="map">Bản duyệt ImageGen · ');
+}
+html = html.replace(/<!-- review:(beast-[a-z0-9-]+) -->(.*?)<!-- \/review -->/g, (_, id, original) => {
+  if (!review) return original;
+  need(files.get(id)?.startsWith(path.join('imagegen', 'world-v3')), `missing review beast ${id}`);
+  return `${imgTag(id)}<br><small>${id}</small>`;
+});
 const index = new Map(), hashes = new Map(), data = [];
 html = html.replace(/data-img="([^"]*)"/g, (_, n) => {
   if (!index.has(n)) {
@@ -216,6 +247,6 @@ if (errors.length) { console.error([...new Set(errors)].map((e) => `ERROR ${e}`)
 const page = `${html}<script>const I=${JSON.stringify(data)};document.querySelectorAll("img[data-i]").forEach(e=>e.src=I[e.dataset.i]);</script></body></html>`;
 const stale = !fs.existsSync(OUT) || read(OUT) !== page;
 if (args.length) {
-  if (stale) { console.error('ERROR the HTML is stale, run: node tools/build-catalog.mjs'); process.exit(1); }
+  if (stale) { console.error('ERROR the HTML is stale, run: node tools/build-catalog.mjs' + (review ? ' --imagegen' : '')); process.exit(1); }
 } else if (stale) fs.writeFileSync(OUT, page);
 console.log(`OK ${data.length} images, ${html.match(/data-i="/g).length} image tags, ${(Buffer.byteLength(page) / 1e6).toFixed(1)} MB${args.length ? '' : stale ? ', written' : ', unchanged'}`);

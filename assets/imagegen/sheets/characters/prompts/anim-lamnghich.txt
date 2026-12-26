@@ -1,0 +1,31 @@
+Bản thử 1 · Lượt 1–3
+Lượt 1 dùng sheet hành động V3 làm mẫu nhận dạng và sheet đi V3 cũ làm mẫu tư thế. Lượt 2 và 3 lần lượt sửa kết quả liền trước.
+
+Lượt 1
+Create one square PNG sprite sheet, 4 rows by 4 columns, exactly 16 separate full-body walking poses of the young man in image 1. Image 1 is the ONLY identity reference: copy his face, gray eyes, hair, hairpin, robe colors, embroidery, bracers, boots, head size and body proportions exactly. Image 2 is ONLY for facing direction and leg and arm poses; ignore its hair, red hairpin and beige robe.
+Hair in all 16 poses: ink black HIGH PONYTAIL tied at the crown with a plain BROWN WOODEN hairpin, ponytail the same length as in image 1, two short face-framing strands. From the front, no loose hair hangs over the shoulders. From behind, one ponytail falls from the crown and the nape and collar stay visible.
+Robe: cool blue-gray with silver cloud embroidery on the hem, same as image 1, never beige or warm gray. One straight spear with silver blade and blue tassel strapped diagonally across his back in every pose.
+Row 1 walks toward the viewer. Row 2 faces screen LEFT in profile in all four poses. Row 3 faces screen RIGHT in profile in all four poses. Row 4 walks away, back view.
+Column 1 left foot strides forward, right arm forward. Column 2 stands with feet together under the hips, both soles flat, arms relaxed. Column 3 right foot strides forward, left arm forward. Column 4 passing pose, standing leg straight, other heel slightly raised.
+Same head size, body height and ground line within each row. Premium pixel art with dark outlines, light from upper left. Flat pure #FF00FF background with wide empty gaps around every figure including spear tip and hair. No text, grid lines, shadows, glow or effects.
+Match image 1 row 2 column 4 especially. Compact black ponytail ends at shoulder blades. The front and rear walking strides in columns 1 and 3 must be clearly opposite. Keep feet and spear within each cell. Sharp, clean, readable sprite silhouettes at small scale.
+
+Pass 2
+Edit this square game sprite sheet with absolute precision. Retain the exact same grid layout, pixel art, color, scale, and facing directions and full 16 bodies with clean flat magenta background. Make just these corrections:
+1. Top left cell, front walk step: his arm on the RIGHT side of the image must be reaching forward with large fist and the arm on the LEFT side of the image hanging back with small fist, opposite to the third column. Keep his boot on the LEFT side of the image stepping forward. 
+2. Bottom row back views: the ponytail is tied high, shorten to shoulder blades, streaming slightly to screen right showing his nape, back collar and diagonal spear strap clearly. Two arms swing oppositely in column one vs column three.
+3. Side view rows: both poses in column THREE have the near leg clearly extended forward, far leg behind, so that the long embroidered robe panel flies BACK over the trailing leg. Keep all 4 figures in row 2 facing LEFT and all 4 figures in row 3 facing RIGHT.
+Keep all 16 blue tassels, brown wood hair sticks and silver spearheads. Keep feet and spear tips fully in frame with a little margin. Four rows and four columns. No guides.
+
+Pass 3
+Preserve this exact sprite sheet, with these precise corrections to the walk cycle. Keep 16 poses, grid, proportions, spacing, scale and magenta background exactly. In the BOTTOM LEFT CELL ONLY, back view walking away, draw the screen LEFT boot trailing behind him with sole visible on the left side of his centerline, the screen RIGHT boot planted ahead. Swing the screen RIGHT arm back toward us with its fist clearly visible to the right of his belt; screen LEFT arm forward away from us so the left hand is hidden behind his waist. This must be the opposite step from the third cell. Keep his spear, hair and viewpoint exactly the same. For back view row all four ponytails should be about 20 pixels longer, reaching to his shoulder blades, still flowing toward screen right. In side-view rows two and three, FIRST COLUMN only, the visible leg closest to the viewer must be the TRAILING leg with the knee pointing down, the advancing leg is behind it and shaded dark. All other cells unchanged. Do not crop any figure.
+
+Bản thử 2 đã duyệt · Lượt 4
+Ảnh 1 là sheet đi bản thử 1 đã căn chân. Ảnh 2 là sheet hành động V3 gốc.
+
+Edit image 1, a 4 by 4 pixel art walking sprite sheet. Keep the exact grid, all 16 poses, facing directions, body size, faces, high ponytail shape and length, wooden hairpin, robe, spacing and flat #FF00FF background. Image 2 is the color and spear reference only; do not copy its poses. Make ONLY these four corrections:
+1. HAIR, all 16 cells: recolor the brown hair to the INK BLACK of image 2, near-black base with cool neutral charcoal highlights. No brown, no warm tint. Do not change the hair shape, skin, belt, bracers or boots.
+2. SPEAR SHAFT, bottom row, all 4 back views: replace the light brown stick with the dark shaft of image 2, ending in a pale metal butt cap. The spear is one rigid object: identical length, angle and position across the back in all four cells, running from the blade above his left shoulder to the metal cap just below his right hip. Hands and sleeves may overlap it but never shorten it.
+3. LEGS, rows 2 and 3, columns 1 and 3 only: make the two strides read as opposite legs. The leg FARTHER from the viewer, trousers and boot, is clearly darker, as if in shadow. The NEARER leg keeps the normal lighter color and overlaps the far leg at the thigh. Column 1: the nearer leg is the TRAILING leg and the darker far leg reaches forward. Column 3: the nearer leg reaches FORWARD and the darker far leg trails. Keep the arm swing and robe as they are.
+4. TROUSERS, all 16 cells: recolor the brown trousers to the dark CHARCOAL GRAY of image 2, neutral, no brown tint. Keep folds and shape. Boots, belt and bracers stay leather brown, so trousers and boots are clearly different colors. The darker far leg from correction 3 is a darker shade of this same charcoal and of the same brown boot.
+Change nothing else. No text, grid lines, shadows on the ground, glow or effects. Do not crop any spear tip, hair or boot.
