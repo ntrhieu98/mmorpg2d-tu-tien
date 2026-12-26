@@ -12,6 +12,19 @@ Single-context layout (`GLOSSARY.md` + `docs/adr/` at the repo root). See `docs/
 
 `catalog/van-hon-van-dao-catalog-tong.html` is generated: never edit it by hand. Edit `data/`, `assets/` or `docs/story/`, then run `node tools/build-catalog.mjs`. See `README.md`.
 
+## Phân công Claude và Codex
+
+| Agent | Nhiệm vụ | Không làm |
+|---|---|---|
+| **Codex** | Tạo ảnh bằng ImageGen: vẽ sheet, vẽ lại hình lỗi, tách nền và cắt sprite. | Tạo issue. Có đề xuất thì ghi vào bản bàn giao. |
+| **Claude** | Tổng hợp, kiểm tra hình và catalog, lên ý tưởng, viết prompt và yêu cầu vẽ, tạo issue. | Tạo hoặc vẽ lại ảnh, kể cả gọi Codex hay ComfyUI để vẽ. Cần hình thì giao Codex. |
+
+- Hai bên giao việc qua `handoff/`. Bắt đầu từ `handoff/README.md`, xong việc thì cập nhật bản bàn giao theo hướng dẫn trong đó.
+- Claude giao việc vẽ phải có: link issue, ảnh mẫu, prompt, nơi lưu và tiêu chí hoàn thành.
+- Codex lưu hình mới ở thư mục thử, kèm prompt, và ghi vào bản bàn giao những gì đã kiểm và chưa kiểm. Claude kiểm lại theo tiêu chí rồi trình chủ dự án.
+- Chỉ chủ dự án duyệt hình. Chưa duyệt thì không ghi đè bộ đang dùng và không phát hành.
+- Người dùng giao trực tiếp việc khác với bảng trên thì làm theo người dùng.
+
 ## Quy ước Git: Commit & Branch
 
 - Commit theo [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). `type` được dùng: `feat`, `fix`, `build`, `chore`, `ci`, `docs`, `style`, `refactor`, `perf`, `test`, `revert`.
