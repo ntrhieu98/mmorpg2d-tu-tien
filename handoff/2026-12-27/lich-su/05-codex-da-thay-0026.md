@@ -1,4 +1,4 @@
-> Bản lưu. Xem [bàn giao hiện hành](../handoff-tan-mac.md).
+> Bản lưu. Xem [bàn giao hiện hành](../../README.md).
 
 # Claude kiểm tra bộ Tần Mặc đã thay · 27/12/2026 lúc 00 giờ 26
 
