@@ -2,11 +2,15 @@
 
 ### Issue tracker
 
-Issues live in GitHub Issues of `ntrhieu98/van-hon-van-dao-story-catalog`, managed with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+Issues about story and catalog live in GitHub Issues of `ntrhieu98/van-hon-van-dao-story-catalog`; issues about game code go to `giathanh/van-hon-ky`, see "Phạm vi repo và issue cho source game" below. Both use the `gh` CLI. See `docs/agents/issue-tracker.md`.
 
 ### Domain docs
 
 Single-context layout (`GLOSSARY.md` + `docs/adr/` at the repo root). See `docs/agents/domain.md`.
+
+### Catalog
+
+`catalog/van-hon-van-dao-catalog-tong.html` is generated: never edit it by hand. Edit `data/`, `assets/` or `docs/story/`, then run `node tools/build-catalog.mjs`. See `README.md`.
 
 ## Quy ước Git: Commit & Branch
 
@@ -14,3 +18,34 @@ Single-context layout (`GLOSSARY.md` + `docs/adr/` at the repo root). See `docs/
 - Nhánh theo [Conventional Branch 1.1.0](https://conventionalbranch.org/). `type` được dùng: `feature/` hoặc `feat/`, `bugfix/` hoặc `fix/`, `hotfix/`, `release/`, `chore/`; nhánh do AI agent tạo dùng thêm `ai/`, `claude/`, `codex/`, `copilot/`, `cursor/`. Có số ticket thì đưa vào tên, ví dụ `feature/issue-123-new-login`.
 - **Ngôn ngữ bắt buộc (tiếng Anh)**: mọi tên nhánh (branch name), commit message, và comment (comment trong code, PR/issue comment) do agent tạo phải viết bằng **tiếng Anh** (không dùng tiếng Việt có dấu hoặc không dấu).
 - **Issue viết bằng tiếng Việt**: tiêu đề và nội dung issue do agent tạo hoặc sửa phải là **tiếng Việt có dấu**, dễ hiểu với người không đọc code, kể cả tên các mục (`Cần làm gì`, `Tiêu chí hoàn thành`, `Bị chặn bởi`). Giữ nguyên tên file, hàm, lệnh, nhãn, thông báo lỗi và tiền tố `type(scope):` nếu có, ví dụ `fix(farm): bỏ phản hồi nông trại cũ sau khi đăng xuất`. Câu hỏi gửi người dùng trong comment của issue cũng viết bằng tiếng Việt; các comment khác vẫn theo quy tắc tiếng Anh ở trên.
+
+## Phạm vi repo và issue cho source game
+
+Repo này chỉ chứa **cốt truyện và catalog** (gồm hình, prompt vẽ và công cụ dựng catalog). Source game nằm ở [giathanh/van-hon-ky](https://github.com/giathanh/van-hon-ky): từ repo này chỉ đọc source để tra cứu, còn mọi thay đổi code game đều giao qua issue ở repo đó.
+
+Khi bàn xong một việc cần sửa code game, liệt kê các issue dự kiến (tiêu đề, một dòng nội dung, bị chặn bởi) rồi chờ. Khi người dùng bảo "tạo issues", đó là lệnh đăng: tạo luôn các issue đã chốt, không hỏi lại. Chỉ hỏi khi còn điểm chưa chốt làm thay đổi nội dung issue.
+
+1. Đọc code liên quan trên nhánh `main` của `giathanh/van-hon-ky`, và tìm issue trùng, cả đang mở lẫn đã đóng: `gh issue list -R giathanh/van-hon-ky --state all --search "<từ khóa>"`. Đã có issue đang mở cho cùng việc thì báo người dùng thay vì tạo thêm.
+2. Mỗi issue là một thay đổi làm và kiểm được độc lập. Tạo issue chặn trước để có số điền vào issue bị chặn.
+3. Tạo bằng `gh issue create -R giathanh/van-hon-ky --title "..." --body-file <file>`, theo mẫu dưới. Nhãn: `bug` cho lỗi, `enhancement` cho tính năng hoặc cải tiến. Nhãn `agent-approved` để chủ repo tự gắn, vì nó khởi động agent viết code.
+4. Xong khi mọi issue đã chốt đều có link; gửi người dùng danh sách link, kèm ảnh nào họ cần tự kéo vào issue.
+
+Tiêu đề: `type(scope): <kết quả mong muốn>`, `type` theo mục Quy ước Git. Nội dung:
+
+```markdown
+## Cần làm gì
+
+<Hiện tại sai hoặc thiếu gì, người chơi thấy thế nào, và kết quả mong muốn. Lỗi thì thêm cách tái hiện. Nêu file hoặc hàm liên quan nếu đã đọc và chắc chắn.>
+
+## Tiêu chí hoàn thành
+
+- [ ] <Điều kiện kiểm được, có số đo nếu có.>
+- [ ] <Thay đổi nhìn thấy được: có ảnh trước và sau, chuyển động thì có clip chạy thật trong game.>
+- [ ] Typecheck, build và các test hiện có vẫn đạt.
+
+## Bị chặn bởi
+
+- <#số issue, hoặc điều kiện như "hình được duyệt ở repo catalog". Không có thì ghi "Không có, làm được ngay.">
+```
+
+Repo game đang công khai: nội dung issue chỉ dùng đường dẫn tương đối trong repo, không ghi đường dẫn trên máy, email hay token.
