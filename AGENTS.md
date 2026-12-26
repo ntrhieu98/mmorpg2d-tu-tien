@@ -12,6 +12,36 @@ Single-context layout (`GLOSSARY.md` + `docs/adr/` at the repo root). See `docs/
 
 `catalog/van-hon-van-dao-catalog-tong.html` is generated: never edit it by hand. Edit `data/`, `assets/` or `docs/story/`, then run `node tools/build-catalog.mjs`. See `README.md`.
 
+## Phân công Claude và Codex
+
+| Agent | Nhiệm vụ | Không làm |
+|---|---|---|
+| **Codex** | Tạo ảnh bằng ImageGen: vẽ sheet, vẽ lại hình lỗi, tách nền và cắt sprite. | Tạo issue. Có đề xuất thì ghi vào bản bàn giao. |
+| **Claude** | Tổng hợp, kiểm tra hình và catalog, lên ý tưởng, viết prompt và yêu cầu vẽ, tạo issue. | Tạo hoặc vẽ lại ảnh, kể cả gọi Codex hay ComfyUI để vẽ. Cần hình thì giao Codex. |
+
+- Chỉ chủ dự án duyệt hình. Chưa duyệt thì không ghi đè bộ đang dùng và không phát hành.
+- Người dùng giao trực tiếp việc khác với bảng trên thì làm theo người dùng.
+
+### Tự động bàn giao
+
+Gặp một trong các trường hợp sau thì viết bản bàn giao ngay trong lượt đó, không chờ người dùng nhắc:
+
+| Khi nào | Ai viết | Làm gì |
+|---|---|---|
+| Claude phát hiện hình lỗi, thiếu hình hoặc cần vẽ lại | Claude | Tìm issue trùng, tạo issue ở repo catalog nếu chưa có, rồi giao Codex. |
+| Codex vẽ xong, bị chặn, hoặc thấy việc ngoài phần vẽ | Codex | Giao Claude kiểm tra hoặc tạo issue. |
+| Người dùng muốn chuyển việc cho agent hay phiên khác, hoặc phiên dừng khi việc còn dở | Agent đang làm | Giao phần còn lại. |
+
+Không cần bàn giao khi chỉ trả lời câu hỏi, hoặc agent đang làm tự xong được việc trong phiên. Issue ở repo game vẫn theo mục "Phạm vi repo và issue cho source game": liệt kê rồi chờ người dùng.
+
+1. Đọc bản mới nhất từ `handoff/README.md`. Việc nào trong đó chưa xong thì chuyển sang bản mới, không để mất.
+2. Lưu bản cũ vào `lich-su/`, viết bản mới và cập nhật liên kết theo mục "Cập nhật" của file đó.
+3. Bản mới ghi: ai nhận, việc cần làm, link issue, tiêu chí hoàn thành, đã kiểm và chưa kiểm gì, tệp nào không được ghi đè. Giao việc vẽ thì thêm ảnh mẫu, prompt và nơi lưu bản thử. Codex giao lại hình thì kèm prompt đã dùng.
+4. Dẫn link tới tài liệu có sẵn thay vì chép lại. Repo công khai nên không ghi token, email, tài khoản hay đường dẫn trên máy.
+5. Báo người dùng link bản bàn giao và câu cần nhắn cho agent nhận: "Đọc handoff mới nhất rồi tiếp tục." Không tự gọi agent kia, không tự commit hay push.
+
+Làm theo các bước này thay cho skill `handoff` cài chung trên máy: skill đó không tự kích hoạt và lưu ra ngoài repo.
+
 ## Quy ước Git: Commit & Branch
 
 - Commit theo [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). `type` được dùng: `feat`, `fix`, `build`, `chore`, `ci`, `docs`, `style`, `refactor`, `perf`, `test`, `revert`.

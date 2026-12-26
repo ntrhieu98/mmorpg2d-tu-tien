@@ -1,0 +1,12 @@
+1157 images 0 missing sheets 0 warnings
+
+World: 1157
+Scenes: 32
+Images: [ 2288, 0, [] ]
+widths [
+  360, 360, 360,
+  360, 360, 360,
+  360, 360, 360
+]
+Catalog: [ 2041, 0 ]
+errors []

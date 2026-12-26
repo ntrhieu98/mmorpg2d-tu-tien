@@ -1,0 +1,15 @@
+26/12/2026 23:46 +07 · catalog 8ec87e2 + thay đổi cục bộ
+Đối chiếu Git sau chuyển thư mục: 1.501/1.501 tài nguyên Muse khớp. sheets/README.md có thêm liên kết ImageGen.
+node tools/check-world-v3.cjs
+OK 1157 unique images, 28 seamless tiles, 32 locations
+node tools/build-catalog.mjs --check
+OK 1415 images, 1999 image tags, 17.9 MB
+node tools/build-catalog.mjs --imagegen --check
+OK 1449 images, 2041 image tags, 72.0 MB
+Đối chiếu từng ảnh nhúng của 8 hồn thú với WebP theo data/prompts.json: 8/8 đúng ở bản duyệt, bản thường giữ ảnh cũ.
+Thử quét ComfyUI trong thư mục cha review: nhận x.webp và y.webp, bỏ qua z.webp trong world-v3/review.
+Dựng bằng tools/build-imagegen-sheets.py rồi so từng tệp với review: 416 PNG và 84 WebP, không có khác biệt.
+Tần Mặc: 16 PNG 256 × 272, 16 PNG 520 × 272. Pixel cuối có alpha nằm ở y = 271 trong cả 32 ảnh.
+tmp/tan-mac-v3-32.png.zip: 32 tệp khớp nguồn, SHA-256 dfd000c7865c655da75443f457fdfe2b01fccaf85c18599c18add1bc800ad199
+Trình duyệt cục bộ: 32/32 cảnh, giải mã 2288/2288 ảnh mới và đối chiếu, 2041/2041 thẻ bản duyệt, 1999/1999 thẻ bản thường. Không có lỗi JS. Cả 9 nhóm thế giới có chiều rộng 360 khi giả lập 360 px.
+Chưa kiểm tra trong game. localhost:2568 không phản hồi khi kiểm tra.
