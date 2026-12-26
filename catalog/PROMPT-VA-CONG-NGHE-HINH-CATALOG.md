@@ -12,7 +12,7 @@ Dành cho người hoặc agent cập nhật catalog. File `catalog/van-hon-van-
 | Code game | [giathanh/van-hon-ky](https://github.com/giathanh/van-hon-ky), `main` tại `cb5e47e` | Để tra `poses.ts`, `skill-fx.ts`, `FIXES.md`. Tên và số chương trong code có thể khác docs |
 | Hình | 1.415 ảnh WebP: hình đã chốt ở `assets/<loại>/`, hình cũ ở `assets/reference/` | Bản thu nhỏ, không dùng làm ảnh gốc cho game |
 
-Kho PNG gốc (`public/assets` của game) không nằm trong git, mà ở bản phát hành [v0.1.1-assets](https://github.com/ntrhieu98/van-hon-van-dao-story-catalog/releases/tag/v0.1.1-assets) của repo này. Bản cũ `v0.2.1-assets` không còn tải được. Sheet gốc vẽ bằng Muse nằm ở `assets/sheets/`.
+Kho PNG gốc (`public/assets` của game) không nằm trong git, mà ở bản phát hành [v0.1.2-assets](https://github.com/ntrhieu98/van-hon-van-dao-story-catalog/releases/tag/v0.1.2-assets) của repo này. Bản cũ `v0.2.1-assets` không còn tải được. Sheet gốc vẽ bằng Muse nằm ở `assets/sheets/`.
 
 ## Luật
 

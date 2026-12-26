@@ -38,7 +38,7 @@ Script kiểm: đủ 45 thẻ mỗi chương, nhân vật khớp chương, sprit
 
 Nhân vật, trang bị và chân dung vẽ bằng Muse theo [prompt chuẩn](catalog/PROMPT-MUSE-NHAN-VAT.md). Hình đã đạt nằm ở [assets/sheets](assets/sheets/README.md). Phần dưới đây là cách vẽ bằng ComfyUI.
 
-Khi một hình cũ được vẽ lại và chốt: chuyển bản cũ từ `assets/reference/<loại>/` sang `assets/reference/replaced/`, rồi đặt bản mới cùng tên vào `assets/<loại>/`. Hình trong `reference/` chỉ cao khoảng 150 px; cần ảnh rõ để gửi Muse thì lấy PNG cùng tên trong [bản phát hành v0.1.1-assets](https://github.com/ntrhieu98/van-hon-van-dao-story-catalog/releases/tag/v0.1.1-assets).
+Khi một hình cũ được vẽ lại và chốt: chuyển bản cũ từ `assets/reference/<loại>/` sang `assets/reference/replaced/`, rồi đặt bản mới cùng tên vào `assets/<loại>/`. Hình trong `reference/` chỉ cao khoảng 150 px; cần ảnh rõ để gửi Muse thì lấy PNG cùng tên trong [bản phát hành v0.1.2-assets](https://github.com/ntrhieu98/van-hon-van-dao-story-catalog/releases/tag/v0.1.2-assets).
 
 Chỉ cần khi thiếu sprite. ComfyUI chạy trên máy local, không chạy trong game hay trên server. Cách cài và vẽ: [comfyui/models.md](comfyui/models.md).
 
